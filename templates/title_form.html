@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Добавить' if mode == 'add' else 'Редактировать' }} запись{% endblock %}
+{% block content %}
+<div class="form-page">
+  <a class="back" href="{{ url_for('catalog') }}">← Вернуться в каталог</a>
+  <span class="eyebrow">КАТАЛОГ «К ПРОСМОТРУ»</span>
+  <h1>{{ 'Новая запись' if mode == 'add' else 'Редактирование записи' }}</h1>
+  <form method="post" class="form form-grid">
+    <label class="wide">Название *<input name="title" required maxlength="150" value="{{ request.form.get('title', item.title if item else '') }}" placeholder="Название фильма или сериала"></label>
+    <label>Тип контента<select name="content_type" id="content_type"><option value="Фильм" {{ 'selected' if (request.form.get('content_type', item.content_type if item else 'Фильм'))=='Фильм' else '' }}>Фильм</option><option value="Сериал" {{ 'selected' if (request.form.get('content_type', item.content_type if item else ''))=='Сериал' else '' }}>Сериал</option></select></label>
+    <label>Год выпуска<input type="number" name="release_year" min="1888" max="2100" value="{{ request.form.get('release_year', item.release_year if item and item.release_year else '') }}" placeholder="Например, 2024"></label>
+    <label>Жанр<input name="genre" maxlength="50" value="{{ request.form.get('genre', item.genre if item else '') }}" placeholder="Драма, фантастика..."></label>
+    <label>Режиссёр<input name="director" maxlength="100" value="{{ request.form.get('director', item.director if item else '') }}" placeholder="Имя режиссёра"></label>
+    <label>Рейтинг (1–10)<input type="number" name="rating" min="1" max="10" value="{{ request.form.get('rating', item.rating if item and item.rating else '') }}" placeholder="Необязательно"></label>
+    <label>Статус<select name="status">{% for s in ['Запланировано','Смотрю','Просмотрено'] %}<option {{ 'selected' if request.form.get('status', item.status if item else 'Запланировано')==s else '' }}>{{ s }}</option>{% endfor %}</select></label>
+    <label id="seasons-field">Количество сезонов<input type="number" name="seasons" min="1" max="100" value="{{ request.form.get('seasons', item.seasons if item and item.seasons else '') }}" placeholder="Только для сериалов"></label>
+    <label class="wide">Краткое описание<textarea name="description" rows="4" maxlength="1000" placeholder="О чём этот фильм или сериал?">{{ request.form.get('description', item.description if item else '') }}</textarea></label>
+    <div class="wide form-foot"><span class="muted">* Обязательное поле</span><button class="button primary" type="submit">{{ 'Сохранить запись' if mode == 'add' else 'Сохранить изменения' }}</button></div>
+  </form>
+</div>
+<script>
+const typeSelect = document.getElementById('content_type');
+const seasonsField = document.getElementById('seasons-field');
+function toggleSeasons(){ seasonsField.style.display = typeSelect.value === 'Сериал' ? 'block' : 'none'; }
+typeSelect.addEventListener('change', toggleSeasons);
+toggleSeasons();
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">ТВОЯ ЛИЧНАЯ КОЛЛЕКЦИЯ</span>
+    <h1>Всё, что хочешь посмотреть,<br><em>в одном месте.</em></h1>
+    <p>Сохраняй фильмы и сериалы, отмечай прогресс, выставляй оценки и находи нужное с помощью фильтров.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('register') }}">Создать аккаунт</a>
+      <a class="button secondary" href="{{ url_for('login') }}">У меня уже есть аккаунт</a>
+    </div>
+  </div>
+  <div class="poster-stack" aria-hidden="true">
+    <div class="poster poster-one"><span>01</span><b>КИНО<br>ВЕЧЕР</b></div>
+    <div class="poster poster-two"><span>02</span><b>НОВЫЕ<br>МИРЫ</b></div>
+    <div class="poster poster-three"><span>03</span><b>ТВОЙ<br>СПИСОК</b></div>
+  </div>
+</section>
+<section class="features">
+  <div><strong>01</strong><h3>Собирай</h3><p>Добавляй фильмы и сериалы в личный каталог.</p></div>
+  <div><strong>02</strong><h3>Отслеживай</h3><p>Используй статусы: запланировано, смотрю, просмотрено.</p></div>
+  <div><strong>03</strong><h3>Находи</h3><p>Фильтруй записи по жанру, рейтингу и типу.</p></div>
+</section>
+{% endblock %}

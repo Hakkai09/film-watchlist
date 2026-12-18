@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Регистрация' if mode == 'register' else 'Вход' }}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <span class="eyebrow">ЛИЧНЫЙ КИНОКАТАЛОГ</span>
+    <h1>{{ 'Создать аккаунт' if mode == 'register' else 'С возвращением' }}</h1>
+    <p class="muted">{{ 'Зарегистрируйся, чтобы сохранять свой список.' if mode == 'register' else 'Войди, чтобы открыть свой каталог.' }}</p>
+    <form method="post" class="form">
+      {% if mode == 'register' %}
+        <label>Имя пользователя<input name="username" required minlength="3" maxlength="40" placeholder="Например, moviefan"></label>
+        <label>Электронная почта<input type="email" name="email" required placeholder="name@example.com"></label>
+      {% else %}
+        <label>Имя пользователя или почта<input name="identity" required placeholder="Логин или email"></label>
+      {% endif %}
+      <label>Пароль<input type="password" name="password" required minlength="8" placeholder="Не менее 8 символов"></label>
+      <button class="button primary full" type="submit">{{ 'Зарегистрироваться' if mode == 'register' else 'Войти' }}</button>
+    </form>
+    <p class="switch">{{ 'Уже есть аккаунт?' if mode == 'register' else 'Ещё нет аккаунта?' }}
+      <a href="{{ url_for('login' if mode == 'register' else 'register') }}">{{ 'Войти' if mode == 'register' else 'Зарегистрироваться' }}</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

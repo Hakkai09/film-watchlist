@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Мой каталог{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</span><h1>Мой каталог</h1><p class="muted">Управляй тем, что уже посмотрел и что ещё впереди.</p></div>
+  <a class="button primary" href="{{ url_for('add_title') }}">＋ Добавить</a>
+</div>
+<div class="stats">
+  <div><span>Всего записей</span><b>{{ counts.total or 0 }}</b></div>
+  <div><span>Запланировано</span><b>{{ counts.planned or 0 }}</b></div>
+  <div><span>Смотрю</span><b>{{ counts.watching or 0 }}</b></div>
+  <div><span>Просмотрено</span><b>{{ counts.watched or 0 }}</b></div>
+</div>
+<form class="filters" method="get">
+  <input name="q" value="{{ filters.get('q','') }}" placeholder="Поиск по названию, режиссёру...">
+  <select name="type"><option value="">Все типы</option>{% for t in ['Фильм','Сериал'] %}<option {{ 'selected' if filters.get('type')==t else '' }}>{{ t }}</option>{% endfor %}</select>
+  <select name="genre"><option value="">Все жанры</option>{% for g in genres %}<option value="{{ g.genre }}" {{ 'selected' if filters.get('genre')==g.genre else '' }}>{{ g.genre }}</option>{% endfor %}</select>
+  <select name="status"><option value="">Любой статус</option>{% for s in ['Запланировано','Смотрю','Просмотрено'] %}<option {{ 'selected' if filters.get('status')==s else '' }}>{{ s }}</option>{% endfor %}</select>
+  <input class="small-input" type="number" name="min_rating" min="1" max="10" value="{{ filters.get('min_rating','') }}" placeholder="Рейтинг от">
+  <input class="small-input" type="number" name="max_rating" min="1" max="10" value="{{ filters.get('max_rating','') }}" placeholder="до">
+  <button class="button dark" type="submit">Фильтровать</button>
+  <a class="reset" href="{{ url_for('catalog') }}">Сбросить</a>
+</form>
+{% if titles %}
+  <div class="catalog-grid">
+    {% for item in titles %}
+    <article class="title-card">
+      <div class="card-top">
+        <span class="type-tag">{{ item.content_type }}</span>
+        <span class="rating">★ {{ item.rating if item.rating else '—' }}<small>/10</small></span>
+      </div>
+      <h2>{{ item.title }}</h2>
+      <p class="meta">{{ item.release_year or 'Год не указан' }}{% if item.genre %} · {{ item.genre }}{% endif %}</p>
+      {% if item.description %}<p class="description">{{ item.description }}</p>{% else %}<p class="description muted">Описание не добавлено.</p>{% endif %}
+      <div class="card-details">
+        {% if item.director %}<span>Режиссёр: {{ item.director }}</span>{% endif %}
+        {% if item.content_type == 'Сериал' and item.seasons %}<span>Сезонов: {{ item.seasons }}</span>{% endif %}
+      </div>
+      <div class="card-bottom">
+        <span class="status status-{{ 'planned' if item.status=='Запланировано' else 'watching' if item.status=='Смотрю' else 'watched' }}">{{ item.status }}</span>
+        <div class="card-actions">
+          <a href="{{ url_for('edit_title', title_id=item.id) }}">Изменить</a>
+          <form method="post" action="{{ url_for('delete_title', title_id=item.id) }}" onsubmit="return confirm('Удалить эту запись из каталога?');">
+            <button type="submit" class="delete-link">Удалить</button>
+          </form>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty"><div class="empty-icon">✦</div><h2>Пока здесь пусто</h2><p>Добавь первый фильм или сериал — он появится в этом каталоге.</p><a class="button primary" href="{{ url_for('add_title') }}">Добавить запись</a></div>
+{% endif %}
+{% endblock %}
