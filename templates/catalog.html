@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-heading">
   <div><span class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</span><h1>Мой каталог</h1><p class="muted">Управляй тем, что уже посмотрел и что ещё впереди.</p></div>
-  <a class="button primary" href="{{ url_for('add_title') }}">＋ Добавить</a>
+  <a class="button primary" href="{{ url_for('titles.add_title') }}">＋ Добавить</a>
 </div>
 <div class="stats">
   <div><span>Всего записей</span><b>{{ counts.total or 0 }}</b></div>
@@ -19,7 +19,7 @@
   <input class="small-input" type="number" name="min_rating" min="1" max="10" value="{{ filters.get('min_rating','') }}" placeholder="Рейтинг от">
   <input class="small-input" type="number" name="max_rating" min="1" max="10" value="{{ filters.get('max_rating','') }}" placeholder="до">
   <button class="button dark" type="submit">Фильтровать</button>
-  <a class="reset" href="{{ url_for('catalog') }}">Сбросить</a>
+  <a class="reset" href="{{ url_for('titles.catalog') }}">Сбросить</a>
 </form>
 {% if titles %}
   <div class="catalog-grid">
@@ -39,8 +39,8 @@
       <div class="card-bottom">
         <span class="status status-{{ 'planned' if item.status=='Запланировано' else 'watching' if item.status=='Смотрю' else 'watched' }}">{{ item.status }}</span>
         <div class="card-actions">
-          <a href="{{ url_for('edit_title', title_id=item.id) }}">Изменить</a>
-          <form method="post" action="{{ url_for('delete_title', title_id=item.id) }}" onsubmit="return confirm('Удалить эту запись из каталога?');">
+          <a href="{{ url_for('titles.edit_title', title_id=item.id) }}">Изменить</a>
+          <form method="post" action="{{ url_for('titles.delete_title_route', title_id=item.id) }}" onsubmit="return confirm('Удалить эту запись из каталога?');">
             <button type="submit" class="delete-link">Удалить</button>
           </form>
         </div>
@@ -49,6 +49,6 @@
     {% endfor %}
   </div>
 {% else %}
-  <div class="empty"><div class="empty-icon">✦</div><h2>Пока здесь пусто</h2><p>Добавь первый фильм или сериал — он появится в этом каталоге.</p><a class="button primary" href="{{ url_for('add_title') }}">Добавить запись</a></div>
+  <div class="empty"><div class="empty-icon">✦</div><h2>Пока здесь пусто</h2><p>Добавь первый фильм или сериал — он появится в этом каталоге.</p><a class="button primary" href="{{ url_for('titles.add_title') }}">Добавить запись</a></div>
 {% endif %}
 {% endblock %}

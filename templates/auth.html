@@ -17,7 +17,7 @@
       <button class="button primary full" type="submit">{{ 'Зарегистрироваться' if mode == 'register' else 'Войти' }}</button>
     </form>
     <p class="switch">{{ 'Уже есть аккаунт?' if mode == 'register' else 'Ещё нет аккаунта?' }}
-      <a href="{{ url_for('login' if mode == 'register' else 'register') }}">{{ 'Войти' if mode == 'register' else 'Зарегистрироваться' }}</a>
+      <a href="{{ url_for('auth.login' if mode == 'register' else 'auth.register') }}">{{ 'Войти' if mode == 'register' else 'Зарегистрироваться' }}</a>
     </p>
   </div>
 </div>

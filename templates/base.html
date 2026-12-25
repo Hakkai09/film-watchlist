@@ -12,11 +12,11 @@
   <nav>
     {% if session.get('user_id') %}
       <span class="hello">Привет, {{ session.get('username') }}!</span>
-      <a href="{{ url_for('catalog') }}">Каталог</a>
+      <a href="{{ url_for('titles.catalog') }}">Каталог</a>
       <a class="nav-button" href="{{ url_for('logout') }}">Выйти</a>
     {% else %}
-      <a href="{{ url_for('login') }}">Войти</a>
-      <a class="nav-button" href="{{ url_for('register') }}">Регистрация</a>
+      <a href="{{ url_for('auth.login') }}">Войти</a>
+      <a class="nav-button" href="{{ url_for('auth.register') }}">Регистрация</a>
     {% endif %}
   </nav>
 </header>

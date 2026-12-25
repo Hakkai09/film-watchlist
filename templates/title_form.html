@@ -2,7 +2,7 @@
 {% block title %}{{ 'Добавить' if mode == 'add' else 'Редактировать' }} запись{% endblock %}
 {% block content %}
 <div class="form-page">
-  <a class="back" href="{{ url_for('catalog') }}">← Вернуться в каталог</a>
+  <a class="back" href="{{ url_for('titles.catalog') }}">← Вернуться в каталог</a>
   <span class="eyebrow">КАТАЛОГ «К ПРОСМОТРУ»</span>
   <h1>{{ 'Новая запись' if mode == 'add' else 'Редактирование записи' }}</h1>
   <form method="post" class="form form-grid">
